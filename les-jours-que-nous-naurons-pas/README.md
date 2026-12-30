@@ -4,7 +4,7 @@ Looping scene music for Cartyx. It's slow and sad, in D minor. The piano comes i
 
 ## Start here
 
-- The master is available as [AIFF](les%20jours%20que%20nous%20naurons%20pas.aif) (24-bit, 48 kHz) and [MP3](les%20jours%20que%20nous%20naurons%20pas.mp3) (320 kbps). Each runs 3:42.7: the 48 bars (3:41.5) plus one beat of reverb tail. To loop it in the game, set the loop end at 221.538 seconds.
+- The master is available as [AIFF](les%20jours%20que%20nous%20naurons%20pas.aif) (24-bit, 48 kHz) and [MP3](les%20jours%20que%20nous%20naurons%20pas.mp3) (320 kbps). The AIFF is exactly the 48 bars (3:41.538) and loops with no gap. Use it, or a WAV or OGG made from it, for the game loop. MP3 encoding adds a few milliseconds of padding, so the MP3 is for listening.
 - [MIDI](MIDI/Les%20Jours.mid) has nine tracks: Low Cello, Piano, Soprano, Solo Cello, Strings, Lead Guitar, Tubular Bell, Concert Harp and Warm Pad. Open it in Logic once to start the project, then save the project in this folder.
 - [Parts](MIDI/Parts/) has one MIDI file per instrument. Use them to bring a revised part into the Logic project without reopening the whole MIDI.
 - [The composer script](scripts/compose.py) holds every note. Run `python3 les-jours-que-nous-naurons-pas/scripts/compose.py` to rewrite the MIDI.
