@@ -1,14 +1,14 @@
 .DS_Store
 ._*
 __pycache__/
-*.logicx/Alternatives/*/Autosave/
-*.logicx/Alternatives/*/Project File Backups/
-*.logicx/Project File Backups/
-*.logicx/Alternatives/*/PreviewMovie.mp4
-*.logicx/Alternatives/*/Undo Data.nosync/
-*.logicx/Alternatives/*/Freeze Files/
-*.logicx/Media/Freeze Files/
-*.logicx/Media/Audio Files/*.pkf
-*.logicx/QuickLook/
-*.logicx/Resources/Project File Backups/
+**/*.logicx/Alternatives/*/Autosave/
+**/*.logicx/Alternatives/*/Project File Backups/
+**/*.logicx/Project File Backups/
+**/*.logicx/Alternatives/*/PreviewMovie.mp4
+**/*.logicx/Alternatives/*/Undo Data.nosync/
+**/*.logicx/Alternatives/*/Freeze Files/
+**/*.logicx/Media/Freeze Files/
+**/*.logicx/Media/Audio Files/*.pkf
+**/*.logicx/QuickLook/
+**/*.logicx/Resources/Project File Backups/
 **/Still-Waiting-Compare.html
