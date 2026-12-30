@@ -4,6 +4,7 @@ Music for entering the church in Boston. Slow and sad: an original psalm tune in
 
 ## Start here
 
+- The master is available as [AIFF](Meetings.aif) (24-bit, 48 kHz) and [MP3](Meetings.mp3) (320 kbps). Both are 3:44 and loop from the end back to the start.
 - [MIDI](MIDI/Meetings.mid) has ten tracks: Low Cello, Choir, Solo Cello, Solo Violin, Strings, Concert Harp, French Horns, a quiet Church Organ, a Boys Choir that doubles the violin in the bridge, and a Triangle on beat 3 of bars 1-16 and the last four bars. Drag it into Logic, or use File > Open.
 - [Logic project](MIDI/Meetings.logicx) has your chosen sounds, including the Church Choir. It's the one to open and keep working in.
 - [Parts](MIDI/Parts/) has one MIDI file per instrument. To add a new or revised part without touching your sounds, drag it into the Logic project at bar 1.
