@@ -1,6 +1,6 @@
 # Meetings
 
-Music for entering the church in Boston. Slow and sad: an original psalm tune in the style of the Bay Psalm Book, with Still Waiting's low cello drone and harp figure. D minor, 4/4, 56 BPM, 52 bars (about 3:44). It loops from the coda back to bar 1.
+Music for entering the church in Boston.  An original psalm tune in the style of the Bay Psalm Book, with Still Waiting's low cello drone and harp figure. D minor, 4/4, 56 BPM, 52 bars (about 3:44). It loops from the coda back to bar 1.
 
 ## Start here
 
@@ -8,7 +8,6 @@ Music for entering the church in Boston. Slow and sad: an original psalm tune in
 - [MIDI](MIDI/Meetings.mid) has ten tracks: Low Cello, Choir, Solo Cello, Solo Violin, Strings, Concert Harp, French Horns, a quiet Church Organ, a Boys Choir that doubles the violin in the bridge, and a Triangle on beat 3 of bars 1-16 and the last four bars. Drag it into Logic, or use File > Open.
 - [Logic project](MIDI/Meetings.logicx) has your chosen sounds, including the Church Choir. It's the one to open and keep working in.
 - [Parts](MIDI/Parts/) has one MIDI file per instrument. To add a new or revised part without touching your sounds, drag it into the Logic project at bar 1.
-- [The composer script](scripts/compose.py) holds every note. Change it and run `python3 meetings/scripts/compose.py` to rewrite the MIDI.
 
 ## Form
 
