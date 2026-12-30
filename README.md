@@ -1,6 +1,6 @@
 # Cartyx music
 
-Each composition has its own folder. [Still Waiting](still-waiting/) contains the title music, Logic sessions, MIDI arrangements and listening copies.
+Each composition has its own folder. [Still Waiting](still-waiting/) contains the title music, Logic sessions, MIDI arrangements and listening copies. [Meetings](meetings/) is the music for entering the church in Boston.
 
 Install Git LFS before cloning. If you already cloned without LFS, run the following from this repository.
 
