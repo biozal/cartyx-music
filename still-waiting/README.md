@@ -4,24 +4,15 @@
 
 - [Current Logic project](Still%20Waiting%20-%20Orchestra.logicx) contains the seven editable instruments, the continuous low cello and the revised horns.
 - The original low-cello recording is available as a [WAV master](Still-Waiting-Low-Cello.wav) and [MP3](Still-Waiting-Low-Cello.mp3). [Its Logic project](Still%20Waiting%20-%20Low%20Cello.logicx) has two audio tracks.
-- [Review recordings and comparison player](review/README.md) cover the original recording and subsequent arrangements. Earlier Logic sessions are in [Archive](Archive/).
+- Earlier Logic sessions are in [Archive](Archive/).
 
 ## Orchestra timing
 
-Open [Still Waiting - Orchestra.logicx](Still%20Waiting%20-%20Orchestra.logicx) or listen to the [full Logic mix](review/Still-Waiting-Orchestra.mp3). The [seven-track MIDI](MIDI/Still%20Waiting%20-%20Orchestra.mid) carries the score and controller events. The Logic project also stores the patches, mixing and Scripter on track 1. The opening 18 seconds of MIDI and the continuous low cello are unchanged from the MP3 Timing project.
-
-The [horn comparison](review/Still-Waiting-Horn-Comparison.mp3) plays each passage twice at matched loudness. Listen for the horn moving through E at 1:05 in the song and the shorter English horn turn near 0:42. Individual instrument assignments are inferred from the original stereo mix.
-
-| Passage in the song | Original starts in comparison | Logic starts in comparison |
-| --- | --- | --- |
-| 1:03–1:16 · French horns and strings | 0:00 | 0:13 |
-| 0:30–0:46 · English horn and cello | 0:26 | 0:42 |
-| 0:18–0:28 · English horn entrance | 0:58 | 1:08 |
-| 0:48–1:03 · French horns and string entrance | 1:18 | 1:33 |
+Open [Still Waiting - Orchestra.logicx](Still%20Waiting%20-%20Orchestra.logicx). The [seven-track MIDI](MIDI/Still%20Waiting%20-%20Orchestra.mid) carries the score and controller events. The Logic project also stores the patches, mixing and Scripter on track 1. The opening 18 seconds of MIDI and the continuous low cello are unchanged from the MP3 Timing project.
 
 ## Solo timed to the original MP3
 
-Open [Still Waiting - MP3 Timing.logicx](Archive/Still%20Waiting%20-%20MP3%20Timing.logicx) and press Space. [Compare the opening](review/Still-Waiting-Cello-Comparison.mp3) at matched loudness. The first eight seconds play the original MP3 from 0:04 to 0:12. The next eight play the same passage from Logic.
+Open [Still Waiting - MP3 Timing.logicx](Archive/Still%20Waiting%20-%20MP3%20Timing.logicx) and press Space.
 
 Edit **Solo Cello - MP3 Timing** on track 3. This version keeps the legato transitions, shortens the instrument release to 31% and adjusts the note timing and expression. The long G arrives around 7.28 seconds in the Logic render and 7.26 seconds in the original MP3. These are estimates from the changing harmonics in each mix. Logic's cello tone and decay still differ from the recording. The [MIDI file](MIDI/Still%20Waiting%20-%20MP3%20Timing.mid) carries the revised notes and expression. The package preserves the Logic instrument settings, with Scripter still driving the low cello on track 1.
 
