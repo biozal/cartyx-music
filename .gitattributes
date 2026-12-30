@@ -1,0 +1,21 @@
+* text=auto
+
+# Logic stores a project as a directory package, including extensionless files.
+**/*.[lL][oO][gG][iI][cC][xX]/** filter=lfs diff=lfs merge=lfs -text
+**/*.band/** filter=lfs diff=lfs merge=lfs -text
+*.logicx filter=lfs diff=lfs merge=lfs -text
+*.logic filter=lfs diff=lfs merge=lfs -text
+
+# Masters, stems, review files, samples and performances.
+*.[wW][aA][vV] filter=lfs diff=lfs merge=lfs -text
+*.[mM][pP]3 filter=lfs diff=lfs merge=lfs -text
+*.[aA][iI][fF] filter=lfs diff=lfs merge=lfs -text
+*.[aA][iI][fF][fF] filter=lfs diff=lfs merge=lfs -text
+*.[fF][lL][aA][cC] filter=lfs diff=lfs merge=lfs -text
+*.[mM]4[aA] filter=lfs diff=lfs merge=lfs -text
+*.[aA][aA][cC] filter=lfs diff=lfs merge=lfs -text
+*.[cC][aA][fF] filter=lfs diff=lfs merge=lfs -text
+*.[oO][gG][gG] filter=lfs diff=lfs merge=lfs -text
+*.[oO][pP][uU][sS] filter=lfs diff=lfs merge=lfs -text
+*.[mM][iI][dD] filter=lfs diff=lfs merge=lfs -text
+*.[mM][iI][dD][iI] filter=lfs diff=lfs merge=lfs -text

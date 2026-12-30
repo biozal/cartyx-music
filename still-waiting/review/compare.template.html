@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Waiting · Compare recordings</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#f0cf91;--teal:#8bd7c7;--line:#365054;--soft:#a8c1bf}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% -10%,#1c393a,#09191e 76%);color:#f4ebd8;font:15px system-ui,sans-serif}
+main{width:min(92vw,850px);padding:clamp(22px,4vh,54px) 0}
+header{text-align:center}
+.eyebrow,legend{font:600 11px/1.4 system-ui;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}
+h1{font:400 clamp(46px,7vw,74px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:12px 0}
+header p{margin:0 0 24px;color:#c1d1cd;font:italic 18px/1.4 Georgia,serif}
+button,select{cursor:pointer;color:inherit;background:transparent;font:inherit;border:1px solid var(--line);border-radius:7px;padding:10px 14px}
+button:hover,select:hover{border-color:#c3cebc}
+button:focus-visible,select:focus-visible,.seek:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.5;cursor:wait}
+select{font-size:14px;background:#11272b;padding:7px 12px}
+.top,.times,.controls,footer,.row,.side{display:flex;align-items:center}
+.top,.times,footer{justify-content:space-between;color:var(--soft);gap:12px}
+.top{margin:0 0 12px;flex-wrap:wrap}
+.top label{display:flex;align-items:center;gap:10px;font-size:13px}
+#state{font-size:13px}
+.row{gap:16px;--tone:var(--gold)}
+.row+.row{margin-top:10px;--tone:var(--teal)}
+.side{width:202px;flex-shrink:0;text-align:left;gap:12px;min-height:74px;color:var(--tone);font-weight:550}
+.side[aria-pressed=true]{background:color-mix(in srgb,var(--tone) 11%,transparent);border-color:var(--tone)}
+.side b{border:1px solid currentColor;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;flex-shrink:0}
+.side[aria-pressed=true] b{color:#0d2226;background:var(--tone);border-color:var(--tone)}
+small{display:block;font:12px/1.5 system-ui;color:var(--soft);margin-top:2px}
+.seek{flex:1;min-width:0;position:relative;height:75px}
+canvas,input{position:absolute;width:100%;height:100%;margin:0;inset:0}
+input{cursor:crosshair;opacity:0}
+.times{margin:8px 0 14px 218px;font:12px ui-monospace,monospace}
+#time{color:white}#position{color:#c7d6cf;text-align:center}
+.controls{justify-content:center;gap:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+#play{background:var(--gold);color:#102328;border-color:var(--gold);min-width:112px;font-weight:650}
+#repeat[aria-pressed=true]{background:#214641;border-color:var(--teal);color:var(--teal)}
+fieldset{margin:19px 0 0;padding:0;border:0;min-width:0}
+legend{padding:0;margin-bottom:10px}
+#cues{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#cues button{text-align:left;font-size:14px;min-height:62px;background:#11272a}
+#cues button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#293633}
+#cues span{display:block;font:12px ui-monospace,monospace;color:var(--soft);margin-bottom:4px}
+footer{font-size:12px;margin-top:17px;flex-wrap:wrap}
+@media(max-width:660px){
+ .side{width:128px;padding:8px;gap:6px;font-size:13px;min-height:62px}.side b{width:23px;height:23px}
+ .row{gap:9px}.seek{height:58px}.times{margin-left:137px;font-size:10px}
+ .controls{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:11px 0}
+ button{font-size:14px;padding:10px 7px}#cues{grid-template-columns:1fr 1fr}
+ #cues button{min-height:52px;padding:7px 10px}header p{font-size:16px;margin-bottom:16px}
+ .side small{font-size:10px}.top{gap:6px}#state{font-size:12px}footer{gap:6px}
+}
+</style>
+<main>
+<header>
+<div class="eyebrow">Cartyx &nbsp;·&nbsp; Name We Carry</div>
+<h1>Still Waiting</h1>
+<p>Switch between A and B to hear the same moment in both recordings.</p>
+</header>
+<div class="top">
+<label>Compare against
+<select id="reference" aria-label="Reference recording">
+<option value="original">Original MP3</option>
+<option value="previous">Previous Logic mix</option>
+<option value="low">Low cello opening</option>
+</select></label>
+<span id="state" role="status">Preparing audio…</span>
+</div>
+<div class="row">
+<button class="side" id="a" aria-pressed="false"><b>A</b><span><span id="aLabel">Original MP3</span><small>Reference</small></span></button>
+<div class="seek"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="102" step=".01" value="0" aria-label="Seek on reference waveform"></div>
+</div>
+<div class="row">
+<button class="side" id="b" aria-pressed="true"><b>B</b><span>Logic orchestra<small>Latest horn revision</small></span></button>
+<div class="seek"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="102" step=".01" value="0" aria-label="Seek on orchestra waveform"></div>
+</div>
+<div class="times"><span id="time">0:00</span><span id="position">Full song</span><span>1:42</span></div>
+<div class="controls">
+<button id="play" disabled>Play</button>
+<button id="start">From start</button>
+<button id="join">Hear repeat</button>
+<button id="repeat" aria-pressed="false">Loop passage</button>
+</div>
+<fieldset><legend>Play a passage</legend><div id="cues"></div></fieldset>
+<footer><span>Space to play or pause &nbsp;·&nbsp; A / B to switch</span><span>48 kHz stereo &nbsp;·&nbsp; Matched loudness</span></footer>
+</main>
+<script>
+'use strict'
+const files = /* LOCAL_AUDIO */ {}
+const $ = id => document.getElementById(id)
+const cues = [[0,'Opening cello'],[18,'English horn'],[30,'Horn & cello'],[38,'Woodwind turn'],
+              [48,'French horns'],[63,'Horn swell'],[76,'Cello return'],[94,'Loop ending']]
+const duration = 102
+const format = t => Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')
+const canvases = [...document.querySelectorAll('canvas')]
+const sliders = [...document.querySelectorAll('input')]
+const buttons = [$('a'), $('b')]
+const tracks = {}
+let playing = false, selected = 1, offset = 0, anchor = 0, passage = -1, repeating = false
+let nodes = [], ctx, ready = false, epoch = 0
+let peaks = [], lastFrame = '', lastSection = -1
+const ids = () => [$('reference').value,'orchestra']
+const section = t => cues.reduce((k, c, i) => t>=c[0] ? i:k, 0)
+const bounds = () => repeating && passage>=0 ? [cues[passage][0],cues[passage+1]?.[0]??duration] : [0,duration]
+function position(){
+  if(!playing)return offset
+  const [a,b] = bounds()
+  const t = offset + Math.max(0,ctx.currentTime-anchor)
+  return t<b ? t : a+(t-a)%(b-a)
+}
+function status(){
+  if(!ready)return
+  $('state').textContent = (playing?'Playing ':'Ready · ')+(selected?'B · Logic orchestra':'A · '+$('aLabel').textContent)
+  $('play').textContent = playing?'Pause':'Play'
+  $('repeat').setAttribute('aria-pressed',repeating)
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===selected))
+  lastFrame=''
+}
+function disconnect(){
+  for(const {source,gain} of nodes){
+    const t=ctx.currentTime
+    gain.gain.cancelScheduledValues(t)
+    gain.gain.setTargetAtTime(0,t,.003)
+    source.stop(t+.025)
+  }
+  nodes=[]
+}
+function pause(){
+  ++epoch
+  offset=position()
+  disconnect()
+  playing=false
+  status()
+}
+async function start(t){
+  if(!ready)return
+  const request=++epoch
+  await ctx.resume()
+  if(request!==epoch)return
+  disconnect()
+  const [lo,hi]=bounds()
+  offset=t>=hi || t<lo ? lo:t
+  anchor=ctx.currentTime+.012
+  // Both buffers run on one clock. Switching gains leaves both playheads untouched.
+  nodes=ids().map((id,i)=>{
+    const source=ctx.createBufferSource(), gain=ctx.createGain()
+    source.buffer=tracks[id]
+    source.loop=true
+    source.loopStart=lo
+    source.loopEnd=hi
+    gain.gain.value=0
+    gain.gain.setTargetAtTime(i===selected?1:0,anchor,.003)
+    source.connect(gain).connect(ctx.destination)
+    source.start(anchor,offset)
+    return {source,gain}
+  })
+  playing=true
+  status()
+}
+function switchTo(i){
+  if(!ready)return
+  selected=i
+  status()
+  if(!playing)return start(offset)
+  const t=ctx.currentTime
+  nodes.forEach(({gain},j)=>{
+    gain.gain.cancelScheduledValues(t)
+    gain.gain.setTargetAtTime(i===j?1:0,t,.006)
+  })
+}
+function seek(t,autoplay){
+  const [a,b]=bounds()
+  if(t<a||t>=b)repeating=false
+  offset=Math.min(duration-.01,t)
+  passage=section(offset)
+  if(autoplay||playing)start(offset)
+  status()
+}
+function transport(){if(!ready)return;if(playing)pause();else start(offset)}
+$('play').onclick=transport
+buttons.forEach((b,i)=>b.onclick=()=>switchTo(i))
+$('start').onclick=()=>{repeating=false;seek(0,true)}
+$('join').onclick=()=>{repeating=false;seek(94,true)}
+$('repeat').onclick=()=>{
+  const t=position()
+  passage=section(t)
+  repeating=!repeating
+  if(playing)start(t)
+  status()
+}
+sliders.forEach(s=>s.oninput=()=>seek(Number(s.value),false))
+$('reference').onchange=()=>{
+  const t=position()
+  selected=0
+  $('reference').blur()
+  $('aLabel').textContent=$('reference').selectedOptions[0].text
+  resize()
+  start(t)
+}
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.repeat||e.target.tagName==='SELECT')return
+  const k=e.key.toLowerCase()
+  if(k==='a'||k==='b'){e.preventDefault();switchTo(k==='a'?0:1)}
+  if(e.code==='Space'){e.preventDefault();transport()}
+})
+const cueButtons=cues.map(([t,label],i)=>{
+  const b=document.createElement('button')
+  const stamp=document.createElement('span')
+  stamp.textContent=format(t)
+  b.append(stamp,label)
+  b.onclick=()=>{passage=i;offset=t;start(t)}
+  $('cues').append(b)
+  return b
+})
+function resize(){
+  if(!ready)return
+  const scale=window.devicePixelRatio||1
+  peaks=canvases.map((c,i)=>{
+    c.width=Math.round(c.clientWidth*scale)
+    c.height=Math.round(c.clientHeight*scale)
+    const data=tracks[ids()[i]].getChannelData(0)
+    const count=Math.max(1,Math.floor(c.clientWidth/4))
+    return Array.from({length:count},(_,j)=>{
+      let peak=0
+      for(let k=Math.floor(j*data.length/count);k<(j+1)*data.length/count;k+=5)
+        peak=Math.max(peak,Math.abs(data[k]))
+      return Math.min(1,Math.max(.035,(peak/.66)**.65))
+    })
+  })
+  lastFrame=''
+}
+function draw(){
+  const t=position(), p=section(t)
+  const frame=[t.toFixed(2),selected,repeating].join()
+  if(frame!==lastFrame){
+    lastFrame=frame
+    $('time').textContent=format(t)
+    $('position').textContent=(repeating?'↻ ':'')+cues[p][1]
+    if(lastSection!==p){
+      cueButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===p))
+      lastSection=p
+    }
+    canvases.forEach((c,i)=>{
+      sliders[i].value=t
+      const g=c.getContext('2d'), w=c.width, h=c.height, x=w*t/duration
+      const color=i?'#8bd7c7':'#f0cf91'
+      g.clearRect(0,0,w,h)
+      const [a,b]=bounds()
+      if(repeating){g.fillStyle=color+'18';g.fillRect(w*a/duration,0,w*(b-a)/duration,h)}
+      g.fillStyle='#c8dbd52f'
+      for(const [second] of cues)g.fillRect(w*second/duration,0,1,h)
+      const step=w/peaks[i].length
+      peaks[i].forEach((amp,j)=>{
+        g.fillStyle=color
+        g.globalAlpha=(i===selected?1:.68)*(j*step<=x?1:.56)
+        g.fillRect(j*step,h*(1-amp)/2,step*.66,h*amp)
+      })
+      g.globalAlpha=1
+      g.fillStyle='#fff5dd'
+      g.fillRect(x,0,Math.max(2,devicePixelRatio),h)
+    })
+  }
+  requestAnimationFrame(draw)
+}
+async function prepare(){
+  const controls=document.querySelectorAll('button,select,input')
+  controls.forEach(c=>c.disabled=true)
+  if(!files.previous)$('reference').querySelector('[value=previous]').remove()
+  ctx=new AudioContext({sampleRate:48000})
+  for(const id of Object.keys(files)){
+    const raw=atob(files[id]), bytes=new Uint8Array(raw.length)
+    for(let k=0;k<raw.length;k++)bytes[k]=raw.charCodeAt(k)
+    const buffer=await ctx.decodeAudioData(bytes.buffer)
+    if(Math.abs(buffer.duration-duration)>.1)throw Error('Unexpected duration')
+    tracks[id]=buffer
+    delete files[id]
+  }
+  if(!tracks.original||!tracks.orchestra)throw Error('Missing audio')
+  ready=true
+  controls.forEach(c=>c.disabled=false)
+  window.addEventListener('resize',resize)
+  resize();status();draw()
+}
+prepare().catch(()=>{$('state').textContent='Audio unavailable. Open the built comparison page.'})
+</script>
+</html>
