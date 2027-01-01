@@ -1,16 +1,16 @@
-# Boston Arrival
+# Nouveaux Départs
 
-Working title. Background music for walking through the streets of Boston in Cartyx. It's a gentle waltz in A-flat major for piano, classical guitar, cello and violin, in the manner of Brahms' piano waltzes: a singing tune in thirds and sixths over a lilting bass. The piano and guitar carry every tune. The cello and violin stay in the background, holding long soft chord tones. It's in 3/4 at 120 BPM, and its 96 bars run 2:24. Bar 96 leads straight back to bar 1.
+"New beginnings." The music for arriving in Boston and walking its streets in Cartyx, the start of a new chapter. It's a gentle waltz in A-flat major for piano, classical guitar, cello and violin, in the manner of Brahms' piano waltzes: a singing tune in thirds and sixths over a lilting bass. The piano and guitar carry every tune. The cello and violin stay in the background, holding long soft chord tones. It's in 3/4 at 120 BPM, and its 96 bars run 2:24. Bar 96 leads straight back to bar 1.
 
 The main theme is original. The Boston hook is **"Chester" by William Billings**, published in Boston in 1770 in *The New-England Psalm-Singer* and sung as the anthem of the American Revolution. It's in the public domain. Here it's recast from common time into a waltz, one 3/4 bar for each bar of the hymn, keeping its notes. The tune was checked against the Cyber Hymnal score on [hymnary.org](https://hymnary.org/tune/chester_billings).
 
 ## Start here
 
-- [Listen (MP3)](Boston%20Arrival.mp3), or the full-quality [AIFF](Boston%20Arrival.aif).
-- [MIDI](MIDI/Boston%20Arrival.mid) has four tracks: Piano, Classical Guitar, Cello and Violin.
-- [The Logic project](MIDI/Boston%20Arrival.logicx) has every track set up with its sound.
+- [Listen (MP3)](Nouveaux%20Departs.mp3), or the full-quality [AIFF](Nouveaux%20Departs.aif).
+- [MIDI](MIDI/Nouveaux%20Departs.mid) has four tracks: Piano, Classical Guitar, Cello and Violin.
+- [The Logic project](MIDI/Nouveaux%20Departs.logicx) has every track set up with its sound.
 - [Parts](MIDI/Parts/) has one MIDI file per instrument, for bringing a revised part into the Logic project. Import a part, move its region onto the right track at bar 1, then check that the region's Transpose is 0.
-- [The composer script](scripts/compose.py) holds every note. Run `python3 boston-arrival/scripts/compose.py` to rewrite the MIDI.
+- [The composer script](scripts/compose.py) holds every note. Run `python3 nouveaux-departs/scripts/compose.py` to rewrite the MIDI.
 
 The MIDI doesn't set volume, pan or sounds. Logic's mixer keeps whatever you set.
 

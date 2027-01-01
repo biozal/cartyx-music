@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Boston Arrival | Cartyx. A looping scene for walking the streets of Boston.
+"""Nouveaux Départs | Cartyx. "New beginnings": the looping scene for arriving
+in Boston and walking its streets.
 
 A gentle waltz in A-flat major for piano, classical guitar, cello and violin,
 in the manner of a Brahms piano waltz: a singing tune in thirds and sixths
@@ -14,8 +15,8 @@ notes. The tune was checked against the Cyber Hymnal score on hymnary.org
 
 120 BPM, 3/4. 96 bars, 2:24. Bar 96 leads straight back to bar 1.
 
-Run:  python3 boston-arrival/scripts/compose.py
-Writes MIDI/Boston Arrival.mid (all parts) and MIDI/Parts/ (one file per
+Run:  python3 nouveaux-departs/scripts/compose.py
+Writes MIDI/Nouveaux Departs.mid (all parts) and MIDI/Parts/ (one file per
 part). Neither sets volume, pan or reverb, so Logic's faders stay where you
 put them. Balance is carried by CC11 (expression) and velocity instead.
 
@@ -43,10 +44,11 @@ import struct
 
 PPQ = 480
 BPM = 120
-TITLE = "Boston Arrival"
+TITLE = "Nouveaux Départs"
+FILE_NAME = "Nouveaux Departs"      # file names leave out the accent
 HERE = os.path.dirname(os.path.abspath(__file__))
 MIDI_DIR = os.path.join(HERE, "..", "MIDI")
-OUT = os.path.join(MIDI_DIR, TITLE + ".mid")
+OUT = os.path.join(MIDI_DIR, FILE_NAME + ".mid")
 
 STEP = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5,
         "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10,
@@ -559,7 +561,7 @@ def main():
     chans = list(enumerate(TRACKS))
     write(OUT, chans)
     for c, tr in chans:
-        write(os.path.join(MIDI_DIR, "Parts", "%s - %s.mid" % (TITLE, tr.name)),
+        write(os.path.join(MIDI_DIR, "Parts", "%s - %s.mid" % (FILE_NAME, tr.name)),
               [(c, tr)])
     secs = END * 60 / BPM
     print("wrote", os.path.normpath(OUT), "and", len(TRACKS), "parts")
