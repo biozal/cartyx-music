@@ -1,6 +1,8 @@
 # Cartyx music
 
-Each composition has its own folder. [Still Waiting](still-waiting/) contains the title music, Logic sessions, MIDI arrangements and listening copies. [Meetings](meetings/) is the music for entering the church in Boston. [Les Jours que nous n'aurons pas](les-jours-que-nous-naurons-pas/) is a looping scene. [L'Été Indien, Presto](lete-indien-presto/) is the battle music for the first area.
+Each composition has its own folder. [Still Waiting](still-waiting/) contains the title music, Logic sessions, MIDI arrangements and listening copies. [Meetings](meetings/) is the music for entering the church in Boston. [Les Jours que nous n'aurons pas](les-jours-que-nous-naurons-pas/) is a looping scene. [L'Été Indien, Presto](lete-indien-presto/) is the battle music for the first area. [Cigarro de Dinero](cigarro-de-dinero/) (working title) is a looping Latin jazz scene.
+
+Before writing a new part, read [Writing MIDI for Logic](docs/writing-midi-for-logic.md). Logic's bass instruments sound an octave below the key played, and other traps there caused real problems.
 
 Install Git LFS before cloning. If you already cloned without LFS, run the following from this repository.
 
